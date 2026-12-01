@@ -8,6 +8,7 @@ import SettingsDialog, { type SavedSettings } from "./SettingsDialog";
 import TimeDisplay from "./TimeDisplay";
 import { savePreferences } from "@/app/actions";
 import { playAlarm, unlockAudio } from "@/lib/alarm";
+import { DEFAULT_SOUND } from "@/lib/sounds";
 import type { Mode, Status } from "@/lib/timer";
 import { applyBackground, type BackgroundSettings } from "@/lib/background";
 import { applyFont, type FontId } from "@/lib/fonts";
@@ -78,7 +79,7 @@ export default function TimerCard({
 
   useEffect(() => {
     if (status === "done") {
-      playAlarm();
+      playAlarm(DEFAULT_SOUND);
     }
   }, [status]);
 
