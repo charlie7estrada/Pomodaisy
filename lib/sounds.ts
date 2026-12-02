@@ -2,6 +2,8 @@
 // file: a path under public/ to download, or null for a sound made in code.
 export const SOUNDS = {
   beep: { label: "Beep", file: null },
+  pizzicato: { label: "Pizzicato strings", file: "/sounds/pizzicato.ogg" },
+  steelDrum: { label: "Steel drum", file: "/sounds/steel-drum.ogg" },
 } as const;
 
 export type SoundId = keyof typeof SOUNDS;

@@ -37,11 +37,12 @@ Live site: https://pomodaisy.vercel.app
 
 ## Credits
 
-The fonts are in `app/fonts/`, along with any license text their authors included.
+The fonts are in `app/fonts/` and the alarm sounds are in `public/sounds/`, along with any license text their authors included.
 
 - [Early GameBoy](https://www.dafont.com/early-gameboy.font) by Jimmy Campbell. The font file gives its license as Creative Commons Attribution-ShareAlike (copyright LDEJRuff 2012). Included unmodified.
 - [Matcha Style](https://www.dafont.com/matcha-style.font) by Khurasan. Free for personal and commercial use (`app/fonts/matcha-style-license.txt`).
 - [Komika Title](https://www.dafont.com/komika-title.font) by WolfBainX and Apostrophic Labs (Vigilante Typeface Corporation). Freeware (`app/fonts/komika-title-readme.txt`).
+- Alarm sounds from [Music Jingles](https://kenney.nl/assets/music-jingles) by Kenney. Public domain (CC0) (`public/sounds/kenney-music-jingles-license.txt`).
 
 ## Run it locally
 
