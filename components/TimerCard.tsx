@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import ControlRow from "./ControlRow";
 import ModeButtons from "./ModeButtons";
 import ProgressRing from "./ProgressRing";
 import SettingsDialog, { type SavedSettings } from "./SettingsDialog";
 import TimeDisplay from "./TimeDisplay";
 import { savePreferences } from "@/app/actions";
-import { playAlarm, unlockAudio } from "@/lib/alarm";
-import { DEFAULT_SOUND } from "@/lib/sounds";
+import { loadSound, playAlarm, unlockAudio } from "@/lib/alarm";
+import type { SoundId } from "@/lib/sounds";
 import type { Mode, Status } from "@/lib/timer";
 import { applyBackground, type BackgroundSettings } from "@/lib/background";
 import { applyFont, type FontId } from "@/lib/fonts";
@@ -23,6 +23,7 @@ type TimerCardProps = {
   initialDurations: Record<Mode, number>; // seconds
   initialBackground: BackgroundSettings;
   initialFont: FontId;
+  initialSound: SoundId;
 };
 
 export default function TimerCard({ 
@@ -30,6 +31,7 @@ export default function TimerCard({
   initialDurations,
   initialBackground,
   initialFont,
+  initialSound,
  }: TimerCardProps) {
   const [mode, setMode] = useState(initialMode);
   const [status, setStatus] = useState<Status>("not_started");
@@ -46,6 +48,8 @@ export default function TimerCard({
     // Saved background settings. The settings dialog will update these.
   const [background, setBackground] = useState(initialBackground);
   const [font, setFont] = useState(initialFont);
+    // Saved alarm sound. Every save sends it along so other changes don't reset it.
+  const [sound] = useState(initialSound);
 
   let timeLeftMs = durationMs;
   if (status === "running" && endsAt !== null) {
@@ -77,11 +81,23 @@ export default function TimerCard({
     return () => clearInterval(id);
   }, [status, endsAt]);
 
+  // An Effect Event reads the latest sound without being a dependency, so
+  // saving a new sound while "Done!" shows doesn't replay the alarm.
+  const playDoneAlarm = useEffectEvent(() => {
+    playAlarm(sound);
+  });
+
   useEffect(() => {
     if (status === "done") {
-      playAlarm(DEFAULT_SOUND);
+      playDoneAlarm();
     }
   }, [status]);
+
+  // Download the chosen sound ahead of time, so even a 1-second timer plays
+  // it. Runs after hydration and again whenever the sound changes.
+  useEffect(() => {
+    loadSound(sound);
+  }, [sound]);
 
   function startRun(remainingMs: number) {
     unlockAudio();
@@ -107,7 +123,7 @@ export default function TimerCard({
     setMode(newMode);
     setStatus("not_started");
     // Not awaited: the UI updates immediately; a failed save is just not remembered.
-    savePreferences({ mode: newMode, durations, background, font }).catch(() => {});
+    savePreferences({ mode: newMode, durations, background, font, sound }).catch(() => {});
   }
 
   function handleReset() {
@@ -124,7 +140,7 @@ export default function TimerCard({
     setFont(newFont);
     applyFont(newFont);
     setIsSettingsOpen(false);
-    savePreferences({ mode, durations: newDurations, background: newBackground, font: newFont }).catch(() => {});
+    savePreferences({ mode, durations: newDurations, background: newBackground, font: newFont, sound }).catch(() => {});
   }
 
   // Closing without saving (X or Escape) undoes any slider preview.

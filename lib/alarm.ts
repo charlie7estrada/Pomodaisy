@@ -1,4 +1,4 @@
-import type { SoundId } from "@/lib/sounds";
+import { SOUNDS, type SoundId } from "@/lib/sounds";
 // Alarm sound. TimerCard only calls these functions, so the sound can be
 // swapped without touching the timer.
 
@@ -20,8 +20,37 @@ export function unlockAudio(): void {
 }
 
 // Decoded audio for sounds that come from files, keyed by sound id.
-// Nothing fills this yet; loading files comes in a later commit.
 const buffers = new Map<SoundId, AudioBuffer>();
+// Downloads in progress, so asking twice doesn't download twice.
+const loading = new Map<SoundId, Promise<void>>();
+
+// Downloads and decodes a sound's file so it's ready before the alarm.
+// The beep has no file. If the download fails, the beep plays instead and
+// the next call tries again.
+export function loadSound(sound: SoundId): Promise<void> {
+  const file: string | null = SOUNDS[sound].file;
+  const context = getContext();
+  if (!file || !context || buffers.has(sound)) return Promise.resolve();
+
+  let pending = loading.get(sound);
+  if (!pending) {
+    pending = fetch(file)
+      .then((response) => {
+        if (!response.ok) throw new Error(`Couldn't load ${file}`);
+        return response.arrayBuffer();
+      })
+      .then((data) => context.decodeAudioData(data))
+      .then((buffer) => {
+        buffers.set(sound, buffer);
+      })
+      .catch(() => {})
+      .finally(() => {
+        loading.delete(sound);
+      });
+    loading.set(sound, pending);
+  }
+  return pending;
+}
 
 // Plays the chosen sound. A sound whose file isn't loaded (or the beep
 // itself) plays the beep, so the alarm is never silent. Does nothing if

@@ -9,3 +9,8 @@ export const SOUNDS = {
 export type SoundId = keyof typeof SOUNDS;
 
 export const DEFAULT_SOUND: SoundId = "beep";
+
+// Object.hasOwn skips inherited keys, so values like "toString" are rejected.
+export function isSoundId(value: unknown): value is SoundId {
+  return typeof value === "string" && Object.hasOwn(SOUNDS, value);
+}

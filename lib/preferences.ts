@@ -15,12 +15,14 @@ import {
 } from "@/lib/timer";
 
 import { DEFAULT_FONT, isFontId, type FontId } from "@/lib/fonts";
+import { DEFAULT_SOUND, isSoundId, type SoundId } from "@/lib/sounds";
 
 export type Preferences = {
   mode: Mode;
   durations: Record<Mode, number>; // seconds
   background: BackgroundSettings;
   font: FontId;
+  sound: SoundId;
 };
 
 export const PREFERENCES_COOKIE = "pomodaisy-prefs";
@@ -30,6 +32,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   durations: DEFAULT_DURATIONS,
   background: DEFAULT_BACKGROUND,
   font: DEFAULT_FONT,
+  sound: DEFAULT_SOUND,
 };
 
 function isMode(value: unknown): value is Mode {
@@ -81,6 +84,7 @@ export function parsePreferences(input: unknown): Preferences {
         : DEFAULT_BACKGROUND.saturation,
     },
     font: isFontId(data.font) ? data.font : DEFAULT_FONT,
+    sound: isSoundId(data.sound) ? data.sound : DEFAULT_SOUND,
   };
 }
 
