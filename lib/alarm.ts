@@ -11,12 +11,14 @@ function getContext(): AudioContext | null {
 }
 
 // Browsers keep audio paused until the user interacts with the page.
-// Call this from a click so the alarm is allowed to play later.
-export function unlockAudio(): void {
+// Call this from a click so the alarm is allowed to play later. The promise
+// settles once audio is running (or unlocking failed).
+export function unlockAudio(): Promise<void> {
   const context = getContext();
   if (context?.state === "suspended") {
-    context.resume().catch(() => {});
+    return context.resume().catch(() => {});
   }
+  return Promise.resolve();
 }
 
 // Decoded audio for sounds that come from files, keyed by sound id.
@@ -65,6 +67,16 @@ export function playAlarm(sound: SoundId): void {
   } else {
     playBeep(context);
   }
+}
+
+// Plays a sound right away, for the preview button in settings. Called from
+// a click, so it can unlock audio itself. It waits for audio to start and for
+// the file to download; playing before either finishes would be silent or
+// fall back to the beep.
+export async function previewSound(sound: SoundId): Promise<void> {
+  await unlockAudio();
+  await loadSound(sound);
+  playAlarm(sound);
 }
 
 function playBuffer(context: AudioContext, buffer: AudioBuffer): void {

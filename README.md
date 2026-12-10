@@ -8,10 +8,12 @@ Live site: https://pomodaisy.vercel.app
 
 - Three modes: pomodoro (25 min), short break (5 min), and long break (15 min)
 - Start, pause, resume, and reset
-- An alarm tone when a session ends, then a "Done!" screen
+- An alarm when a session ends, then a "Done!" screen
 - A progress ring that drains as the session runs
 - Settings to change each mode's length (whole minutes, 1 to 180)
-- Your chosen mode and durations are remembered across visits
+- A choice of alarm sounds, with a play button to preview each one
+- A choice of site fonts, with a sample line to preview each one
+- Your chosen mode, durations, background, font, and sound are remembered across visits
 - Stays accurate in background tabs
 - A slow, drifting background that stops when your system's reduce-motion setting is on
 

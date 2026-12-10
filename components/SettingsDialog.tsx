@@ -10,13 +10,16 @@ import {
   SPEED_STEP,
   type BackgroundSettings,
 } from "@/lib/background";
+import { previewSound } from "@/lib/alarm";
 import { FONTS, fontVars, isFontId, type FontId } from "@/lib/fonts";
+import { SOUNDS, isSoundId, type SoundId } from "@/lib/sounds";
 import { MAX_MINUTES, MIN_MINUTES, MODES, type Mode } from "@/lib/timer";
 
 export type SavedSettings = {
   durations: Record<Mode, number>; // seconds
   background: BackgroundSettings;
   font: FontId;
+  sound: SoundId;
 };
 
 type SettingsDialogProps = SavedSettings & {
@@ -34,7 +37,8 @@ function parseMinutes(text: string): number | null {
 export default function SettingsDialog({ 
   durations,
   background,
-  font, 
+  font,
+  sound, 
   onSave, 
   onClose 
 }: SettingsDialogProps) {
@@ -47,6 +51,7 @@ export default function SettingsDialog({
   }));
   const [draftBackground, setDraftBackground] = useState(background);
   const [draftFont, setDraftFont] = useState(font);
+  const [draftSound, setDraftSound] = useState(sound);
 
   // The dialog only exists while open, so open it as a modal on mount.
   useEffect(() => {
@@ -71,7 +76,7 @@ export default function SettingsDialog({
       if (minutes === null) return;
       saved[id] = minutes * 60;
     }
-    onSave({ durations: saved, background: draftBackground, font: draftFont });
+    onSave({ durations: saved, background: draftBackground, font: draftFont, sound: draftSound });
   }
 
   return (
@@ -175,6 +180,35 @@ export default function SettingsDialog({
           >
             Focus for 25:00, then rest. 0123456789
           </p>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <label className="flex flex-1 items-center justify-between gap-4">
+            <span>alarm sound</span>
+            <select
+              value={draftSound}
+              onChange={(event) => {
+                const { value } = event.target;
+                if (isSoundId(value)) setDraftSound(value);
+              }}
+              className="rounded-lg border-2 border-taupe bg-white/70 px-2 py-1 focus:border-daisy-deep focus:outline-none"
+            >
+              {Object.entries(SOUNDS).map(([id, { label }]) => (
+                <option key={id} value={id}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+          {/* Plays the selected sound without saving it. */}
+          <button
+            type="button"
+            onClick={() => previewSound(draftSound)}
+            aria-label="Play the selected alarm sound"
+            className={buttonStyles.muted}
+          >
+            play
+          </button>
         </div>
 
         {!isValid && (

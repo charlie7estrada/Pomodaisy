@@ -49,7 +49,7 @@ export default function TimerCard({
   const [background, setBackground] = useState(initialBackground);
   const [font, setFont] = useState(initialFont);
     // Saved alarm sound. Every save sends it along so other changes don't reset it.
-  const [sound] = useState(initialSound);
+  const [sound, setSound] = useState(initialSound);
 
   let timeLeftMs = durationMs;
   if (status === "running" && endsAt !== null) {
@@ -134,13 +134,15 @@ export default function TimerCard({
     durations: newDurations, 
     background: newBackground,
     font: newFont, 
+    sound: newSound,
   }: SavedSettings) {
     setDurations(newDurations);
     setBackground(newBackground);
     setFont(newFont);
     applyFont(newFont);
+    setSound(newSound);
     setIsSettingsOpen(false);
-    savePreferences({ mode, durations: newDurations, background: newBackground, font: newFont, sound }).catch(() => {});
+    savePreferences({ mode, durations: newDurations, background: newBackground, font: newFont, sound: newSound }).catch(() => {});
   }
 
   // Closing without saving (X or Escape) undoes any slider preview.
@@ -167,6 +169,7 @@ export default function TimerCard({
           durations={durations}
           background={background}
           font={font}
+          sound={sound}
           onSave={handleSaveSettings}
           onClose={handleCloseSettings}
         />
