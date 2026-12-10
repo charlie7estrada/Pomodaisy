@@ -29,6 +29,7 @@ async function SavedTimerCard() {
         initialDurations={preferences.durations} 
         initialBackground={preferences.background}
         initialFont={preferences.font}
+        initialSound={preferences.sound}
       />
     </>
   );

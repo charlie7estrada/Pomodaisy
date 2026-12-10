@@ -8,10 +8,12 @@ Live site: https://pomodaisy.vercel.app
 
 - Three modes: pomodoro (25 min), short break (5 min), and long break (15 min)
 - Start, pause, resume, and reset
-- An alarm tone when a session ends, then a "Done!" screen
+- An alarm when a session ends, then a "Done!" screen
 - A progress ring that drains as the session runs
 - Settings to change each mode's length (whole minutes, 1 to 180)
-- Your chosen mode and durations are remembered across visits
+- A choice of alarm sounds, with a play button to preview each one
+- A choice of site fonts, with a sample line to preview each one
+- Your chosen mode, durations, background, font, and sound are remembered across visits
 - Stays accurate in background tabs
 - A slow, drifting background that stops when your system's reduce-motion setting is on
 
@@ -37,11 +39,12 @@ Live site: https://pomodaisy.vercel.app
 
 ## Credits
 
-The fonts are in `app/fonts/`, along with any license text their authors included.
+The fonts are in `app/fonts/` and the alarm sounds are in `public/sounds/`, along with any license text their authors included.
 
 - [Early GameBoy](https://www.dafont.com/early-gameboy.font) by Jimmy Campbell. The font file gives its license as Creative Commons Attribution-ShareAlike (copyright LDEJRuff 2012). Included unmodified.
 - [Matcha Style](https://www.dafont.com/matcha-style.font) by Khurasan. Free for personal and commercial use (`app/fonts/matcha-style-license.txt`).
 - [Komika Title](https://www.dafont.com/komika-title.font) by WolfBainX and Apostrophic Labs (Vigilante Typeface Corporation). Freeware (`app/fonts/komika-title-readme.txt`).
+- Alarm sounds from [Music Jingles](https://kenney.nl/assets/music-jingles) by Kenney. Public domain (CC0) (`public/sounds/kenney-music-jingles-license.txt`).
 
 ## Run it locally
 
